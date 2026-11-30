@@ -39,6 +39,7 @@ The [scientific guide](docs/SCIENCE.md) explains these distinctions, the three m
 | You want to… | Open |
 |---|---|
 | Get a quick visual overview | [Results gallery](docs/GALLERY.md) |
+| Explore Bohmian trajectories | [Selected 3D paths](docs/GALLERY.md#historical-3d-bohmian-trajectories), [trajectory archive guide](Data/3D-results/Bohmian-Trajectories/Links-to-Simulations.md), and [guidance equations](docs/SCIENCE.md#bohmian-guidance-and-trajectories) |
 | Understand the physics and numerical methods | [Scientific guide](docs/SCIENCE.md) |
 | Run a small example on a laptop | [Reproduction guide](REPRODUCING.md) and [portable 1D demo](examples/run_1d.py) |
 | Inspect the original implementation | [Original 1D solver](1D/PythonScripts/1DSolver+PostPprocessing.py) and [script guide](1D/PythonScripts/README.md) |
@@ -48,16 +49,20 @@ The [scientific guide](docs/SCIENCE.md) explains these distinctions, the three m
 
 ## Run a CPU example
 
-From the repository root, using Python 3.12 (the tested version):
+With Git and Python 3.12 (the tested version), start in a terminal on macOS or Linux:
 
 ```bash
+git clone https://github.com/jloOop/Numerical--SchrodingerEquation-and-BohmianTrajectories.git
+cd Numerical--SchrodingerEquation-and-BohmianTrajectories
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python examples/run_1d.py --output build/1d-demo
 ```
 
-On Windows, activate the environment with `.venv\Scripts\activate` instead. The demo writes figures, numerical arrays, and run metadata to the chosen output folder. It uses the original 1D Crank–Nicolson boundary stencil with a smaller, explicitly documented setup. It illustrates the numerical workflow; the paper's full 3D calculations require their separate production code and inputs.
+If you already have a checkout, start from its root and skip the first two commands. If your Python 3.12 command is `python3`, use that in place of `python`. Windows PowerShell commands are in the [reproduction guide](REPRODUCING.md#portable-cpu-demonstration).
+
+The demo writes figures, numerical arrays, and run metadata to the chosen output folder. It uses the original 1D Crank–Nicolson boundary stencil with a smaller, explicitly documented setup. It illustrates the numerical workflow; the paper's full 3D calculations require their separate production code and inputs.
 
 The historical solver remains at its original path. See [REPRODUCING.md](REPRODUCING.md) for its settings, dependencies, output-path configuration, and the relationship between the example and published calculations.
 

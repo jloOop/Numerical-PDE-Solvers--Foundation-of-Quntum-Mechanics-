@@ -39,6 +39,34 @@ $$
 
 For a CAP, the same rate is the volume integral $(2/\hbar)\int W\lvert\Psi_t\rvert^2\,d^3r$. For either ABC it is $(\hbar\kappa/m)\int_{\mathrm{detector}}\lvert\Psi_t\rvert^2\,dA$. The two ABCs nevertheless give different distributions because they evolve different wave functions. [Paper: Eqs. (12)–(26).]
 
+## Bohmian guidance and trajectories
+
+A Bohmian trajectory follows the velocity field determined by the evolving wave function. Writing $\rho=\Psi^\dagger\Psi$ for the position density, its position satisfies
+
+$$
+\frac{d\mathbf Q}{dt}
+=\frac{\mathbf j(\mathbf Q(t),t)}{\rho(\mathbf Q(t),t)},
+\qquad \rho(\mathbf Q(t),t)>0.
+$$
+
+For the spinor wave functions and Hamiltonian considered here, the two currents are
+
+$$
+\mathbf j_{\mathrm C}
+=\frac{\hbar}{m}\operatorname{Im}(\Psi^\dagger\nabla\Psi),
+\qquad
+\mathbf j_{\mathrm P}
+=\mathbf j_{\mathrm C}
++\frac{\hbar}{2m}\nabla\times
+(\Psi^\dagger\boldsymbol\sigma\Psi).
+$$
+
+The Pauli current $\mathbf j_{\mathrm P}$ includes the spin contribution. For a scalar wave function, the convective expression $\mathbf j_{\mathrm C}$ reduces to the usual Schrödinger current. [Paper: Eqs. (28)–(29), (34)–(35).]
+
+For ensemble arrival statistics, initial positions are sampled from the normalized initial density. A first-arrival time records the first intersection of a path with the detecting surface. Pairing the current and absorbing boundary as in the model table above makes the boundary flux outward and relates first arrivals to detector clicks. CAP detection instead uses stochastic termination inside the absorbing volume. [Paper: Sec. II C, Eqs. (36)–(40), Appendix E.]
+
+The [1D CPU demonstration](../1D/PythonScripts/README.md) uses scalar trajectories and deterministic initial positions for illustration. The [historical 3D gallery](GALLERY.md#historical-3d-bohmian-trajectories) contains selected archived spinor trajectories; its case catalog links their run parameters and provenance.
+
 ## Reading the results
 
 ![Published spinor-ABC detection densities for confinement parameters omega 1 and 100, compared with detector-free probability transport and Bohmian arrivals.](figures/published_detection_comparison.png)

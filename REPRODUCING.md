@@ -14,7 +14,14 @@
 
 ## Portable CPU demonstration
 
-From the repository root:
+First obtain the repository with Git and enter its root directory. Skip these commands if you already have a checkout:
+
+```bash
+git clone https://github.com/jloOop/Numerical--SchrodingerEquation-and-BohmianTrajectories.git
+cd Numerical--SchrodingerEquation-and-BohmianTrajectories
+```
+
+On macOS or Linux:
 
 ```bash
 python -m venv .venv
@@ -23,7 +30,15 @@ python -m pip install -r requirements.txt
 python examples/run_1d.py --output build/1d-demo
 ```
 
-On Windows, use `.venv\Scripts\activate` in place of the activation command above. Python **3.12** was used for the clean-environment check. The demo itself requires NumPy, SciPy, and Matplotlib; the requirements file also includes Numba and Pillow for the historical script.
+On Windows PowerShell, use the environment's interpreter directly:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe examples/run_1d.py --output build/1d-demo
+```
+
+Python **3.12** was used for the clean-environment check. Ensure `python` selects that interpreter; on systems where it is named `python3`, use that command instead. The demo itself requires NumPy, SciPy, and Matplotlib; the requirements file also includes Numba and Pillow for the historical script. For subsequent commands on Windows, continue to use `.\.venv\Scripts\python.exe` in place of `python`.
 
 For the exact package versions used in the clean-environment check, install [requirements-tested.txt](requirements-tested.txt) instead. This is a record of the tested Python 3.12 Linux environment, not a reconstructed environment for the original paper calculations. Each run writes its actual package versions to `parameters.json`.
 
@@ -46,6 +61,32 @@ python examples/run_1d.py --help
 | `parameters.json` | Run settings, conventions, package versions, and diagnostic summary. |
 
 Outputs go under `build/` by default, which is excluded from Git. Choose different `--output` folders to retain multiple runs; repeating a run in the same folder replaces its generated files.
+
+### Reading the numerical arrays
+
+In `snapshots.npz`, diagnostics and sampled visualizations use different time axes:
+
+| Array key | Shape and meaning |
+|---|---|
+| `z` | `(N,)`: spatial grid, ending at `L-dz`. |
+| `times` | `(steps + 1,)`: every time step, including the initial state. |
+| `survival`, `cumulative_loss`, `balance_residual` | `(steps + 1,)`: diagnostics indexed by `times`. |
+| `snapshot_times` | `(M,)`: times of the saved density and trajectory samples. |
+| `density` | `(M, N)`: probability density indexed by snapshot and grid point. |
+| `tracers`, `active_masks` | `(M, K)`: tracer positions and their Boolean active flags, indexed by snapshot and trajectory. |
+| `psi_final` | `(N,)`: final complex wave function. |
+
+Here `N` is the number of grid points, `M` the number of saved snapshots, and `K` the number of illustrative trajectories. Use `active_masks` when plotting paths: inactive entries retain the last numerical position and do not represent continued trajectories. Simulation units and the precise run parameters are recorded in `parameters.json`.
+
+For example, from the repository root:
+
+```python
+import numpy as np
+
+with np.load("build/1d-demo/snapshots.npz", allow_pickle=False) as run:
+    print("Final time and survival:", run["times"][-1], run["survival"][-1])
+    print("Density and tracer shapes:", run["density"].shape, run["tracers"].shape)
+```
 
 ### What was checked
 
