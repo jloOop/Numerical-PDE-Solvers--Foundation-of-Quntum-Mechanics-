@@ -1,0 +1,6 @@
+# CPU demonstration and historical 1D script. CuPy is not needed here.
+numpy
+scipy
+matplotlib
+numba
+Pillow

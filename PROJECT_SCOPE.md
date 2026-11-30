@@ -1,46 +1,37 @@
-# Project scope
+# Project scope and availability
 
-## What this repository supports
+This repository accompanies Alireza Jozani and Roderich Tumulka, [*Physical Review Research* **8**, 033072 (2026)](https://doi.org/10.1103/g4wn-ctbl). It collects a runnable 1D example and selected visual records of the 3D research. The [scientific guide](docs/SCIENCE.md) describes the paper; [REPRODUCING.md](REPRODUCING.md) describes what can be run from this checkout.
 
-This repository supports evidence for:
+## What is available
 
-- Python scientific-computing workflows;
-- finite-difference Schrödinger/Pauli detector-model simulations;
-- absorbing boundary conditions and complex absorbing potentials;
-- detector-present detection-time distributions;
-- probability-current, surface-flux, and norm-loss diagnostics;
-- Bohmian trajectory sampling as a diagnostic / Monte Carlo comparison tool;
-- selected 1D and 3D simulation outputs, figures, and GIFs;
-- publication-related reproducibility and post-processing material;
-- GPU/HPC workflows through CUDA via CuPy where supported by the relevant scripts and runs.
+| Material | Location | What a reader can do |
+|---|---|---|
+| Original 1D simulation and plotting script | [1D/PythonScripts/](1D/PythonScripts/README.md) | Inspect and run the historical code after configuring its local output path. |
+| Portable 1D example | [examples/run_1d.py](examples/run_1d.py) | Run a small CPU calculation and inspect numerical arrays, figures, and diagnostics. |
+| Existing 1D visual results | [1D/Outputs/](1D/Outputs/README.md) | View plane-wave and Gaussian-packet animations and trajectory plots. |
+| Selected 3D visual records | [Data/3D-results/](Data/3D-results/ReadMe.md) | Download indexed release archives and consult their run logs. |
+| Published methods and convergence results | [Paper information](Paper/ReadMe.md) | Follow the full model definitions and representative refinement comparisons in the article. |
+| Historical 3D source interfaces | [Python_Scripts/ReadMe.md](Python_Scripts/ReadMe.md) | Understand the documented solver/loader interface and the source availability gap. |
 
-## What this repository does not support
+The current Git tree contains neither `solver_3D_spinor.py` nor `plot_selected_trajs.py`. Their names appeared in earlier documentation, but they are not runnable entry points in this checkout. The [release catalog](Data/ReadMe.md) states what is actually bundled in the downloadable archives. Complete regeneration of the paper's 3D figures requires the corresponding generating sources, configurations, and numerical data.
 
-Do not use this repository to claim:
+## Relationship between the examples and the paper
 
-- production software engineering;
-- mature open-source package maintenance;
-- commercial simulation-platform development;
-- CI/CD, cloud deployment, backend/frontend engineering, or MLOps;
-- CUDA C/C++ expertise;
-- an experimental detector implementation;
-- a universal arrival-time law;
-- complete reproducibility of all raw HPC outputs inside the Git repository.
+The published 3D study uses a harmonic transverse guide, a longitudinal sine preparation, and model-specific detector conditions. Its GPU sparse solves and RK2 trajectory integration are described in the article. The original public 1D script uses SciPy sparse LU, a plane wave by default, and an Euler trajectory update. The new CPU example preserves that 1D discretization and makes its configuration and outputs portable.
 
+These implementations serve different purposes. A successful CPU example establishes that the example runs and satisfies its stated numerical checks; it does not reproduce or independently validate the historical 3D calculations.
 
-## Technical distinctions to preserve
+## Interpretation of the results
 
-- **Detection time**: detector-present click-time distribution from a specified nonunitary detector model.
-- **Arrival time**: broader conceptual problem; detector-free proposals should not be conflated with detector-present ABC/CAP simulations.
-- **Bohmian trajectories**: used here as trajectory sampling / diagnostic comparison in the detector-model context, not as an unsupported experimental measurement claim.
-- **ABC and CAP**: idealized detector models; neither implies a completed physical detector implementation.
-- **CUDA via CuPy**: acceptable where supported; do not claim CUDA C/C++.
+- **Click-time distributions** depend on the specified detector model. For an absorbing potential, detection occurs within a volume; for an absorbing boundary, it occurs at a surface.
+- **Bohmian first arrivals** depend on the current used and on whether the detector is present. Under a scalar boundary applied to a spinor, Pauli-current first arrivals need not equal detector clicks.
+- **Finite-window averages** in the paper include trials undetected at the observation deadline. The restricted mean is not the conditional mean of the detected sample or the full infinite-time mean.
+- **Convergence evidence** in the publication consists of representative grid/time refinements and trajectory comparisons. Reported differences between runs are not absolute error bounds for every parameter choice.
 
-## Manual-check items before public claims
+See [SCIENCE.md](docs/SCIENCE.md) for equations and paper references.
 
-- Confirm the exact final publication metadata and DOI.
-- Confirm whether the PDF in `Paper/` is the final accepted version or an older submission PDF.
-- Confirm which 3D solver and loader scripts are present in the repository versus release archives.
-- Confirm whether `requirements.txt` and `environment.yml` work on a clean machine.
-- Confirm which local examples can run without full HPC data.
-- Confirm license/reuse status.
+## Provenance and preservation
+
+The documentation refresh preserves the original 1D solver, manuscript PDF, existing media, release tag, and download filenames. The original solver has Git blob SHA `a179bec23ea566e2b5babb4d5b4e887d3df00cbd`; its contents have not been replaced by the portable example.
+
+Public claims are grounded in the published article, repository source, and archived outputs. Private research correspondence is not distributed here. The later detector-only spin–momentum analysis and the environmental extension have their own repositories and should be cited separately.

@@ -1,134 +1,79 @@
-# Numerical Schrödinger Equation and Bohmian Trajectories
+# Quantum Detection Times
 
-Focused research-code and reproducibility repository for numerical quantum detection-time simulations using absorbing boundary conditions and complex absorbing potentials. The repository documents Python/CuPy finite-difference workflows, probability-current and norm-loss diagnostics, and Bohmian-trajectory sampling used to support publication-related figures and numerical analysis.
+**Schrödinger solvers, absorbing detectors, and Bohmian trajectories**
 
-This is a scientific-computing and numerical-physics portfolio repository. It is not a production software package.
+When does a detector register a quantum particle, and how does the detector change the result? This project uses numerical wave-function evolution and particle trajectories to study that question for a particle moving through a waveguide.
 
-## Related paper
+Research code and visual results accompanying:
 
-Associated paper:
+**Alireza Jozani and Roderich Tumulka**, “Detection time distribution predicted using absorbing boundary conditions and imaginary potentials,” *Physical Review Research* **8**, 033072 (2026).
 
-> A. Jozani and R. Tumulka, “Detection Time Distribution Predicted Using Absorbing Boundary Conditions and Imaginary Potentials.”
+[Published paper](https://doi.org/10.1103/g4wn-ctbl) · [arXiv:2603.22044](https://arxiv.org/abs/2603.22044) · [Results gallery](docs/GALLERY.md) · [Run the CPU example](REPRODUCING.md) · [Scientific guide](docs/SCIENCE.md)
 
-Repository status note: this repository contains publication-related research code, selected data, figures, and post-processing material. Add the final DOI/journal metadata here only after checking the accepted/published bibliographic record.
+## Project at a glance
 
-## Scientific problem
+| Question | What this project does |
+|---|---|
+| **Physical problem** | Computes the probability distribution of a detector's registration time for a single quantum particle. |
+| **Models compared** | A complex absorbing potential, a scalar absorbing boundary, and a spin-coupled absorbing boundary. |
+| **Computational approach** | Finite-difference Schrödinger evolution, sparse implicit time stepping, probability-loss analysis, and Bohmian-trajectory visualization. |
+| **Published 3D methods** | Python/CuPy, Crank–Nicolson propagation, restarted GMRES, and trajectory sampling in a harmonically confined waveguide. |
+| **Available here** | The original 1D solver, a portable CPU demonstration, selected 1D media, and indexed 3D release archives. See the [availability table](PROJECT_SCOPE.md). |
 
-The project studies how to compute the distribution of the time at which a quantum detector registers a particle. The simulations compare various detector-present models based on:
+**Computational development:** Alireza Jozani developed the numerical simulations, analysis workflows, and visualizations as part of the joint research with Roderich Tumulka. The publication describes the detector models, numerical methods, physical interpretation, and representative convergence checks.
 
-- **absorbing boundary conditions** (ABC), where probability is removed through a detecting boundary;
-- **complex absorbing potentials** (CAP), where probability is removed in an absorbing detector region/layer;
-- **diagnostic trajectory sampling**, where Bohmian trajectories are used as a numerical comparison or sampling tool inside the detector-model context.
+## Main findings
 
-The key point is that **detector-present detection-time distributions** are not the same object as a detector-free arrival-time proposal. Bohmian trajectories in this repository should be read as trajectory sampling and diagnostic comparison, not as an experimental measurement claim and not as a universal arrival-time law.
+- **The detector affects the dynamics.** Both absorbing-boundary and imaginary-potential models can produce partial reflection and structure in the detection-time distribution.
+- **The boundary condition matters.** For the preparation studied, changing the initial spin orientation or transverse confinement does not change the scalar models' predicted click-time density. The spinor boundary makes the recorded distribution sensitive to confinement; changing the initial spin orientation had no noticeable effect in the tested cases.
+- **Clicks and trajectory crossings must be identified carefully.** A detector's click-time distribution and a Bohmian first-arrival distribution agree under the corresponding model-specific conditions. Detector-free arrival predictions describe a different evolution.
 
-## Start here
+The [scientific guide](docs/SCIENCE.md) explains these distinctions, the three models, and the finite-observation-window statistics, with references to the paper.
 
-| Goal | Open first | Notes |
-|---|---|---|
-| Understand the project | `PROJECT_SCOPE.md` | Scope, supported claims, and claim boundaries. |
-| Inspect 1D examples | `1D/README.md` | CPU-friendly 1D workflow and figures/GIFs. |
-| Inspect selected 3D outputs | `Data/README.md` | Selected data/GIF/release links, not full raw HPC output. |
-| Inspect paper context | `Paper/README.md` | Paper PDF and citation-status notes. |
-| Inspect scripts | `Python_Scripts/README.md` and `1D/PythonScripts/README.md` | Current script/documentation entry points; some 3D script paths require manual check. |
-| Check dependencies | `requirements.txt`, `environment.yml` | CPU-safe defaults plus CuPy/CUDA note. |
-| Cite or reuse | `CITATION.cff`, `LICENSE_NOTICE.md` | Citation metadata and reuse-status warning. |
+![Published comparison of spinor absorbing-boundary detection-time distributions](docs/figures/published_detection_comparison.png)
 
-## Repository map
+*Detection changes with transverse confinement. Spinor-ABC results for ω = 1 and 100, with L = 10 and κ = π: blue detector densities, shaded Bohmian arrivals, and orange detector-free scalar-flux comparisons. Detected fractions by t = 20 are 96% and 76%. Cropped from Fig. 12(a,b), Jozani and Tumulka, [PRR 8, 033072 (2026)](https://doi.org/10.1103/g4wn-ctbl), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Figure details](docs/GALLERY.md#published-detection-time-comparison).*
 
-```text
-Numerical--SchrodingerEquation-and-BohmianTrajectories/
-├── README.md
-├── PROJECT_SCOPE.md
-├── REORG_PLAN.md
-├── CITATION.cff
-├── LICENSE_NOTICE.md
-├── requirements.txt
-├── environment.yml
-├── 1D/
-│   ├── README.md
-│   ├── Outputs/
-│   └── PythonScripts/
-├── Data/
-│   └── 3D-results/
-│       ├── Bohmian-Trajectories/
-│       └── TimeEvolution-WaveFunction-Gifs/
-├── Paper/
-├── Python_Scripts/
-├── docs/
-├── examples/
-├── figures/
-└── legacy/
-```
+## Choose a starting point
 
-The current repository uses historical folder names such as `1D/`, `Data/`, `Paper/`, and `Python_Scripts/`. They are preserved in this pass to avoid breaking paths or publication/reproducibility links. See `REORG_PLAN.md` for a safe manual cleanup plan.
+| You want to… | Open |
+|---|---|
+| Get a quick visual overview | [Results gallery](docs/GALLERY.md) |
+| Understand the physics and numerical methods | [Scientific guide](docs/SCIENCE.md) |
+| Run a small example on a laptop | [Reproduction guide](REPRODUCING.md) and [portable 1D demo](examples/run_1d.py) |
+| Inspect the original implementation | [Original 1D solver](1D/PythonScripts/1DSolver+PostPprocessing.py) and [script guide](1D/PythonScripts/README.md) |
+| Browse the 3D results and run parameters | [3D output index](Data/3D-results/ReadMe.md) |
+| Check exactly what is available | [Project scope and availability](PROJECT_SCOPE.md) |
+| Cite the work | [Citation metadata](CITATION.cff) and [paper information](Paper/ReadMe.md) |
 
-## Methods summary
+## Run a CPU example
 
-| Component | Description | Claim boundary |
-|---|---|---|
-| TDSE / Pauli evolution | Finite-difference workflows for Schrödinger/Pauli detector models. | Research code, not a general quantum-computing toolkit. |
-| Time stepping | Crank–Nicolson style implicit finite-difference evolution where implemented. | Confirm exact script-level implementation before citing a specific file. |
-| Linear algebra | Sparse/non-Hermitian systems and GMRES/Krylov workflow are supported by the project evidence; current script paths should be checked. | Do not present as a polished solver library. |
-| ABC | Absorbing boundary removes probability through a detector surface. | Detector model, not a physical detector implementation. |
-| CAP | Complex absorbing potential removes probability in a detector region. | Detector model; absorber parameters affect reflection. |
-| Detection statistics | Norm loss, probability current, surface flux, and trajectory histograms/post-processing. | Detector-present statistics, not a universal arrival-time law. |
-| GPU workflow | CUDA via CuPy where supported by scripts/HPC runs. | Do not claim CUDA C/C++ expertise. |
-
-## Representative outputs
-
-Representative media currently include:
-
-- 1D wave-packet / plane-wave evolution GIFs in `1D/Outputs/`;
-- 1D trajectory plots in `1D/Outputs/`;
-- selected 3D trajectory-release links in `Data/3D-results/Bohmian-Trajectories/`;
-- selected 3D wave-function GIF release links in `Data/3D-results/TimeEvolution-WaveFunction-Gifs/`.
-
-Use `FIGURE_GALLERY_TEMPLATE.md` to build a clean gallery of selected PNG/GIF outputs with one-line descriptions.
-
-## Minimal reproducibility path
-
-A full reproduction of every 3D run may require large outputs and GPU/HPC resources. A safe minimal path is:
+From the repository root, using Python 3.12 (the tested version):
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python "1D/PythonScripts/1DSolver+PostPprocessing.py"
+python examples/run_1d.py --output build/1d-demo
 ```
 
-Before running, inspect the script for local output paths and adjust them to a relative directory such as `outputs/1d/`. The current 1D script may contain historical local paths and should be checked before use.
+On Windows, activate the environment with `.venv\Scripts\activate` instead. The demo writes figures, numerical arrays, and run metadata to the chosen output folder. It uses the original 1D Crank–Nicolson boundary stencil with a smaller, explicitly documented setup. It illustrates the numerical workflow; the paper's full 3D calculations require their separate production code and inputs.
 
-For GPU/CuPy runs, install a CuPy wheel matching your CUDA version separately, for example `cupy-cuda12x` or `cupy-cuda11x`. Do not install a CUDA-specific CuPy package without checking the local CUDA runtime.
+The historical solver remains at its original path. See [REPRODUCING.md](REPRODUCING.md) for its settings, dependencies, output-path configuration, and the relationship between the example and published calculations.
 
-## Data policy
+## Repository guide
 
-This repository should contain selected, reduced, and presentation-ready data only. Full raw HPC output can be large and should be kept outside the main Git history or attached through GitHub Releases when appropriate. Whenever a figure/GIF depends on external data, document the data source, parameters, and expected output path.
+| Location | Contents |
+|---|---|
+| [1D/](1D/README.md) | Original CPU solver and existing trajectory plots and animations. |
+| [examples/](examples/run_1d.py) | Portable, configurable 1D demonstration. |
+| [Data/](Data/ReadMe.md) | 3D archive catalog, case information, download sizes, and checksums. |
+| [Python_Scripts/](Python_Scripts/ReadMe.md) | Availability and interface notes for the historical 3D solver and loader. |
+| [Paper/](Paper/ReadMe.md) | Bibliographic information and the preserved manuscript PDF. |
+| [docs/](docs/SCIENCE.md) | Scientific guide and illustrated results gallery. |
 
-## Claim boundaries
+## Citation and related research
 
-Safe summary:
+Please cite the [published article](https://doi.org/10.1103/g4wn-ctbl) when using its scientific results, and identify the repository commit and archive used for computational material. GitHub's **Cite this repository** entry is supplied by [CITATION.cff](CITATION.cff). [Reuse information](LICENSE_NOTICE.md) distinguishes the article's license from the repository software.
 
-> Public research-code and reproducibility repository for Python/CuPy finite-difference workflows supporting numerical quantum detection-time simulations, ABC/CAP detector models, probability-current and norm-loss diagnostics, Bohmian-trajectory sampling, and publication-related post-processing.
-
-Do not describe this repository as:
-
-- production software;
-- a commercial simulation platform;
-- a complete open-source library;
-- CI/CD-backed software;
-- cloud/backend/frontend/MLOps software;
-- CUDA C/C++ evidence;
-- an experimental detector implementation;
-- a universal arrival-time law.
-
-## Citation and reuse
-
-See `CITATION.cff` for citation metadata and `LICENSE_NOTICE.md` for reuse status. If no license has been added, no general reuse license is granted by default.
-
-
-
-
-
-
+The later [spin–momentum filtering study](https://github.com/jloOop/Spin-Momentum-Filtering) and [open-system extension](https://github.com/jloOop/Spin-Momentum-Filtering-Open-Quantum-System) are separate projects. This repository documents the Jozani–Tumulka detection-time paper and its associated examples and visual results.

@@ -1,20 +1,16 @@
-
 # 3D results
 
-## What is here
+These visual records accompany [Jozani and Tumulka, *Physical Review Research* **8**, 033072 (2026)](https://doi.org/10.1103/g4wn-ctbl).
 
-Representative 3D output material for wave-function evolution, detector interaction, and Bohmian-trajectory visualization.
+| Explore | Contents |
+|---|---|
+| [Density-evolution animations](TimeEvolution-WaveFunction-Gifs/Links-to-Gifs.md) | Release archives organized by guide length, confinement, and initial spin angle. |
+| [Bohmian trajectories](Bohmian-Trajectories/Links-to-Simulations.md) | Archived trajectory plots, arrival comparisons, and parameter/diagnostic logs. |
+| [Selected gallery](../../docs/GALLERY.md) | Embedded previews with explanations and source information. |
+| [Release manifest](../release_assets.csv) | Exact archive URLs, byte sizes, and checksums. |
 
-## What to open first
+The guide length is denoted by `Lz`, transverse harmonic confinement by `omega`, and initial spin polar angle by `theta`. In the trajectory archive, `+C` marks the spinor absorbing-boundary cases; folders without that tag are scalar-labelled. The counting plane in the documented 3D workflow is the last interior grid layer, `Lz - hz`; consult each run log for the actual grid and each archive guide for labeling qualifications.
 
-- `TimeEvolution-WaveFunction-Gifs/` for GIF release links.
-- `Bohmian-Trajectories/` for trajectory release links.
+**Reading arrival comparisons:** the probability-loss curve represents the detector click law. A trajectory first-hit histogram represents the stated guidance current and boundary model. In particular, a Pauli-current histogram with a scalar absorbing boundary need not coincide with detector clicks. The [scientific guide](../../docs/SCIENCE.md) explains why.
 
-## What is reproducible
-
-These folders support inspection of selected 3D outputs and media. Full reproduction of 3D simulations may require GPU/HPC runs and external data.
-
-## What is legacy / heavy / HPC-dependent
-
-Large `.npy`, `.npz`, zipped trajectory archives, and GIF collections should generally be released externally rather than committed wholesale.
-
+For practical availability and reproduction details, see [REPRODUCING.md](../../REPRODUCING.md).

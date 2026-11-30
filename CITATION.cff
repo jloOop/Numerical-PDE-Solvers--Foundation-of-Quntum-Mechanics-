@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: >-
+  Please cite the article below for the scientific results. For code or visual
+  records, also identify this repository's commit and the release asset used.
+type: software
+title: Numerical Schrödinger Equation and Bohmian Trajectories
+authors:
+  - family-names: Jozani
+    given-names: Alireza
+  - family-names: Tumulka
+    given-names: Roderich
+repository-code: https://github.com/jloOop/Numerical--SchrodingerEquation-and-BohmianTrajectories
+url: https://github.com/jloOop/Numerical--SchrodingerEquation-and-BohmianTrajectories
+abstract: >-
+  Research code and visual records accompanying numerical comparisons of quantum
+  detection-time distributions from absorbing boundary conditions and imaginary
+  potentials, with Schrödinger evolution and Bohmian trajectories.
+keywords:
+  - quantum detection time
+  - absorbing boundary conditions
+  - complex absorbing potentials
+  - Bohmian trajectories
+  - numerical Schrödinger equation
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Jozani
+      given-names: Alireza
+    - family-names: Tumulka
+      given-names: Roderich
+  title: Detection time distribution predicted using absorbing boundary conditions and imaginary potentials
+  journal: Physical Review Research
+  volume: "8"
+  issue: "3"
+  start: "033072"
+  year: 2026
+  month: 7
+  doi: 10.1103/g4wn-ctbl
+  url: https://doi.org/10.1103/g4wn-ctbl

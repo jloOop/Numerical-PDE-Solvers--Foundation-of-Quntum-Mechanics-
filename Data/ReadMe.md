@@ -1,33 +1,17 @@
-# Selected 3D Visualizations and Single-Particle Evolution
+# Data and visual records
 
-This repository presents a selected set of numerical results related to the paper “[…]”.  
-It is organized into two main folders:
+Selected outputs from the quantum detection-time study are distributed through the existing [v1.0-3D-paper release](https://github.com/jloOop/Numerical--SchrodingerEquation-and-BohmianTrajectories/releases/tag/v1.0-3D-paper). The archive names and URLs are preserved so existing paper links remain usable.
 
----
+| Collection | Start here |
+|---|---|
+| 3D density-evolution animations | [Parameter and download table](3D-results/TimeEvolution-WaveFunction-Gifs/Links-to-Gifs.md) |
+| 3D Bohmian trajectory figures and run logs | [Trajectory archive guide](3D-results/Bohmian-Trajectories/Links-to-Simulations.md) |
+| Download sizes and integrity information | [Release asset manifest](release_assets.csv) |
+| Selected images without large downloads | [Results gallery](../docs/GALLERY.md) |
+| Original 1D animations and plots | [1D outputs](../1D/Outputs/README.md) |
 
-## 1. `Python-Scripts/`
+All nine archives were inspected and their SHA-256 hashes checked against GitHub's asset metadata during the documentation review. They contain rendered GIF/PNG images and text records; they do not contain the generating Python sources or raw `.npy`/`.npz` arrays. Consult each archive guide for exact contents and parameter provenance.
 
-This folder contains the **solver scripts** and **loader/post-processing scripts**:
+The release tag dates from the development period and its assets were added at different times. Cite the exact filename and checksum used; the release is not asserted to be a frozen copy of every calculation in the final July 2026 article.
 
-- **Solver scripts**: 3D time-dependent Schrödinger solvers, including spinor dynamics, Spinor absorbing boundary conditions, and Bohmian trajectories.  
-- **Loader / post-processing scripts**: tools to read the saved data (e.g. `rho_prob_t*.npy`) and generate visualizations such as contour plots, isosurfaces, 3D scatter plots, and animations (GIFs).
-
-The idea is to keep **physics / numerics** (solvers) and **visualization** (loaders) clearly separated.
-
----
-
-## 2. `3D-results/`
-
-This folder collects representative results for the setups studied in the paper.  
-It includes, for various parameter choices:
-
-- **3D time evolution (GIFs)** of a spinor wave packet in a finite box,  
-- **Propagation towards and interaction with an absorbing boundary condition** at the top (with and without spinor structure at the top boundary),  
-- **Bohmian particle trajectories**, guided by the probability density and the spin-dependent Bohmian equation of motion.
-
-Together, these outputs provide a visual companion to the theoretical and numerical analysis presented in the paper.
-
-
-
-
-
+See [REPRODUCING.md](../REPRODUCING.md) for download verification and source availability, and [the paper page](../Paper/ReadMe.md) for the published reference.
